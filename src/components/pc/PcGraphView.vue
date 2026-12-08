@@ -933,7 +933,7 @@ onBeforeUnmount(() => {
     </header>
 
     <!-- 顶部横向滚动 Ticker -->
-    <section class="ov tick" aria-label="2019 至 2026 关键里程碑动态">
+    <section class="ov tick" aria-label="2021 至 2026 关键里程碑动态">
       <span class="lbl"><i class="dot-live" aria-hidden="true"></i>里程碑</span>
       <div class="tick__vp">
         <div class="tick__row">

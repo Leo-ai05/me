@@ -178,7 +178,7 @@ function toggleEvo(id: string) {
     <!-- 精选职业里程碑时间轴 -->
     <section class="m-sec" style="padding-bottom: 20px" aria-label="精选职业里程碑">
       <div class="m-sec__hd">
-        <h2><i>05</i>关键里程碑（2019–2026）</h2>
+        <h2><i>05</i>关键里程碑（2021–2026）</h2>
         <span>点按直达项目</span>
       </div>
       <div class="m-timeline">

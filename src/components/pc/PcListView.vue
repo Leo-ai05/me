@@ -408,7 +408,7 @@ function getBucketProjects(bucket: MonthParallelBucket) {
       </section>
 
       <!-- 无缝滚动里程碑动态条 -->
-      <section class="pn tk" :class="{ paused: tickerPaused }" aria-label="2019 至 2026 关键里程碑动态">
+      <section class="pn tk" :class="{ paused: tickerPaused }" aria-label="2021 至 2026 关键里程碑动态">
         <span class="lb"><i class="lamp" aria-hidden="true"></i>里程碑</span>
         <div class="vp">
           <div class="row">
