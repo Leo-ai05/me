@@ -32,7 +32,7 @@ export const TRACKS: TrackMeta[] = [
     id: 'personal',
     name: '个人 AI 与 Multi-Agent',
     shortName: '个人 AI',
-    description: 'Orca 5-Bot 协作矩阵、飞书追问网关、语音应用与外部增长实践',
+    description: 'Orca 多智能体协作矩阵、飞书追问网关、语音应用与高保真原型基建',
     color: '#2b59c3',
     listColor: '#2b59c3',
     softBg: '#edf2fc'

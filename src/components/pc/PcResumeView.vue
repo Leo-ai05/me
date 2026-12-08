@@ -153,9 +153,9 @@ function printPage() {
         </article>
       </section>
 
-      <!-- 其它 20 个项目分组索引 -->
+      <!-- 其它 19 个项目分组索引 -->
       <section>
-        <h2>其它 20 个实践项目索引</h2>
+        <h2>其它 19 个实践项目索引</h2>
         <div v-for="grp in nonFlagshipByTrack" :key="grp.track.id" class="others">
           <h3>{{ grp.track.name }}（{{ grp.items.length }} 项）</h3>
           <ul>
@@ -181,7 +181,7 @@ function printPage() {
       </section>
 
       <footer class="foot">
-        全部 26 项真实项目档案及量化指标均标注口径与来源，支持逐项核验 · 更新于 {{ PROFILE.updatedAt }}
+        全部 25 项真实项目档案及量化指标均标注口径与来源，支持逐项核验 · 更新于 {{ PROFILE.updatedAt }}
       </footer>
     </main>
   </div>

@@ -94,7 +94,7 @@ function buildGraphLayout() {
     anchor: 'middle'
   })
 
-  // 4 个赛道 Hub 配置：每个象限采用有机弧线 + 独立水平泳道分布，从几何上确保 26 个节点文字与圆环零碰撞
+  // 4 个赛道 Hub 配置：每个象限采用有机弧线 + 独立水平泳道分布，从几何上确保 25 个节点文字与圆环零碰撞
   const hubConfigs: Array<{
     track: TrackId
     x: number
@@ -141,9 +141,9 @@ function buildGraphLayout() {
       x: 285,
       y: 205,
       baseX: 545,
-      yStart: 95,
-      yEnd: 365,
-      curveBow: 54
+      yStart: 105,
+      yEnd: 345,
+      curveBow: 50
     }
   ]
 
@@ -719,7 +719,7 @@ onBeforeUnmount(() => {
       class="cv"
       :class="{ drag: isDragging }"
       role="application"
-      aria-label="朱胜武 26 个项目交互式产品架构图谱：拖动平移，滚轮缩放，Tab 切换焦点，回车打开档案"
+      aria-label="朱胜武 25 个项目交互式产品架构图谱：拖动平移，滚轮缩放，Tab 切换焦点，回车打开档案"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -1015,7 +1015,7 @@ onBeforeUnmount(() => {
     <section ref="dockEl" class="ov dock" aria-label="旗舰项目与赛道筛选">
       <div>
         <div class="fl-h">
-          <span class="lbl">旗舰项目 Top 6 · 全部 26 项真实核实</span>
+          <span class="lbl">旗舰项目 Top 6 · 全部 25 项真实核实</span>
           <p>悬停高亮图谱分支 · 点击飞往居中并打开档案</p>
         </div>
         <div class="fls">

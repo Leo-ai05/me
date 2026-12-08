@@ -56,7 +56,7 @@ function toggleEvo(id: string) {
     <section class="m-sec" style="padding-left: 0; padding-right: 0" aria-label="旗舰项目轮播">
       <div class="m-sec__hd" style="padding: 0 14px">
         <h2><i>02</i>旗舰 Top 6</h2>
-        <button type="button" @click="store.setMobileTab('projects')">查看全部 26 项 →</button>
+        <button type="button" @click="store.setMobileTab('projects')">查看全部 25 项 →</button>
       </div>
 
       <div ref="carouselEl" class="m-carousel" @scroll.passive="onCarouselScroll">

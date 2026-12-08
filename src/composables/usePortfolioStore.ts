@@ -224,7 +224,7 @@ export function usePortfolioStore() {
     if (picked) {
       openProject(picked.id)
       if (unvisited.length === 0) {
-        showToast('已全部探索 26 个项目，随机再回看一篇')
+        showToast('已全部探索 25 个项目，随机再回看一篇')
       }
     }
   }

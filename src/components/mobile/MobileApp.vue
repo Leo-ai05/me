@@ -57,7 +57,7 @@ function switchTab(id: MobileTabId) {
             <img :src="avatarUrl" alt="" width="40" height="40" />
           </button>
           <button type="button" class="m-header__txt" @click="store.openAbout()">
-            <h1>{{ PROFILE.name }} <span>26 项目</span></h1>
+            <h1>{{ PROFILE.name }} <span>25 项目</span></h1>
             <p>{{ PROFILE.shortTitle }}</p>
           </button>
         </div>

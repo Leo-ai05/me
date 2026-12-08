@@ -124,7 +124,7 @@ function pickKeyword(kw: string) {
           ref="inputEl"
           v-model="query"
           type="search"
-          placeholder="搜索 26 个项目、指标、痛点、技术或方法标签…"
+          placeholder="搜索 25 个项目、指标、痛点、技术或方法标签…"
           aria-label="搜索项目"
         />
         <button v-if="store.isMobile.value" type="button" class="cancel-btn" @click="store.closeSearch()">

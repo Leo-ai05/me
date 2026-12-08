@@ -105,9 +105,9 @@ function toggleFlagship(id: string) {
       </div>
     </section>
 
-    <!-- 其它 20 个项目索引 -->
+    <!-- 其它 19 个项目索引 -->
     <section class="m-card">
-      <h2>其它 20 个项目索引</h2>
+      <h2>其它 19 个项目索引</h2>
       <div v-for="grp in nonFlagshipByTrack" :key="grp.track.id" style="margin-bottom: 10px">
         <h3 style="font-size: 13px; font-weight: 800; margin-bottom: 5px">
           {{ grp.track.name }}（{{ grp.items.length }}）

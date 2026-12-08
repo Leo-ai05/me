@@ -1448,30 +1448,30 @@ export const PROJECTS: ProjectItem[] = [
   },
 
   // =========================================================
-  // 赛道 4：personal（个人 AI 实践与多智能体 · 5 个项目）
+  // 赛道 4：personal（个人 AI 实践与多智能体 · 4 个项目）
   // =========================================================
   {
     id: 'orca-bot-matrix',
-    name: 'Orca 个人 5-Bot 多智能体协作矩阵',
-    shortName: 'Orca 5-Bot 矩阵',
+    name: 'Orca 个人多智能体协作矩阵',
+    shortName: 'Orca 多智能体矩阵',
     track: 'personal',
     isLive: true,
-    liveStatus: '大内总管 / GG Band / 唐飞虎 / 财神爷 / 吴亦凡日常运行',
+    liveStatus: '大内总管 / GG Band / 唐飞虎 / 张小龙日常产研协作运行',
     period: '2026-10 ~ 至今',
     startYm: '2026-10',
     endYm: 'present',
     role: '体系设计与独立搭建者',
     tagline:
-      '搭建 5 个职责清晰、各有边界与长期记忆的个人 AI Bot，覆盖飞书全通道中枢、自动答疑、研发跟进、楼市研判与投放复盘。',
+      '搭建职责清晰、各有边界与长期记忆的个人多智能体协作矩阵，覆盖飞书全通道中枢、自动答疑、研发跟进与产品评审把关。',
     heroMetric: {
-      value: '5 个常驻 Bot',
+      value: '多专职常驻 Bot',
       label: '职责隔离 + 长期记忆 + 飞书手机常驻桥接（LaunchAgent）',
       source: 'Orca 本地运行配置与飞书多维表归档记录'
     },
     metrics: [
       {
-        value: '5 个专职 Bot',
-        label: '大内总管 / GG Band / 唐飞虎 / 财神爷 / 吴亦凡各司其职',
+        value: '4 个专职 Bot',
+        label: '大内总管 / GG Band / 唐飞虎 / 张小龙各司其职',
         source: 'Orca 个人 Agent 矩阵清单'
       },
       {
@@ -1486,30 +1486,30 @@ export const PROJECTS: ProjectItem[] = [
       }
     ],
     background: [
-      '单一通用对话窗口在同时处理公司需求追踪、飞书群答疑、个人研究与外部商业复盘时，上下文混杂、角色边界模糊、长期记忆难以沉淀。'
+      '单一通用对话窗口在同时处理公司需求追踪、飞书群答疑、研发排期跟进与产品方案评审时，上下文混杂、角色边界模糊、长期记忆难以沉淀。'
     ],
     architecture: [
-      '在 Orca 多智能体工作台构建 5 个独立记忆与独立权限边界的常驻 Bot：大内总管（飞书全通道调度中枢）、GG Band（群与私聊纯只读答疑）、唐飞虎（研发排期与交付跟进）、财神爷（楼市与宏观研判）、吴亦凡（外部投放复盘与增长分析）。',
+      '在 Orca 多智能体工作台构建职责与记忆严格隔离的常驻产研协作 Bot：大内总管（飞书全通道调度中枢）、GG Band（群与私聊纯只读答疑）、唐飞虎（研发排期与交付跟进）、张小龙（产品方案审视与评审把关）。',
       '通过 LaunchAgent 守护飞书常驻桥接服务，实现在手机飞书随时指派任务，并与飞书多维表格打通需求自动归档。'
     ],
     decisions: [
       {
-        title: '按「场景边界 + 记忆隔离」拆分 5 Bot，绝不做大杂烩全能助手',
-        context: '把工作排查、个人分析与对外答疑塞进同一个 Bot 既污染记忆又存在越权泄密隐患。',
+        title: '按「场景边界 + 记忆隔离」拆分专职 Bot，绝不做大杂烩全能助手',
+        context: '把工作排查、方案评审与对外答疑塞进同一个 Bot 既污染记忆又存在越权泄密隐患。',
         choice: '给每个 Bot 定义独立人设、工具白名单、记忆目录与静默规则，必要时再由大内总管跨 Bot 协调。',
-        impact: '真正把 Multi-Agent 协同嵌入每天的真实工作与生活流，而非停留在玩具 Demo。'
+        impact: '真正把 Multi-Agent 协同嵌入每天的真实产研工作流，而非停留在玩具 Demo。'
       }
     ],
     outcomes: [
-      '5 个专职 Bot 稳定日常运行，覆盖从手机飞书随手派单到多维表格自动归档的完整闭环。',
+      '多专职 Bot 稳定日常运行，覆盖从手机飞书随手派单到多维表格自动归档的完整闭环。',
       '个人一线实跑多 Agent 架构的体感，也持续反哺公司业务侧下一代 AI 销售员架构设计。'
     ],
-    tags: ['Multi-Agent', 'Orca 5-Bot', 'LaunchAgent 常驻', '长期记忆隔离', '飞书全通道中枢'],
+    tags: ['Multi-Agent', 'Orca 协作矩阵', 'LaunchAgent 常驻', '长期记忆隔离', '飞书全通道中枢'],
     timeline: [
-      { date: '2026-10', event: '搭建 Orca 5-Bot 分工矩阵与独立记忆目录' },
+      { date: '2026-10', event: '搭建 Orca 多智能体分工矩阵与独立记忆目录' },
       { date: '2026-11', event: '上线 LaunchAgent 飞书手机常驻桥接与需求多维表自动归档' }
     ],
-    relatedIds: ['gg-band-assistant', 'ai-growth-consulting', 'agile-automation-skills', 'ai-sales-agent-arch'],
+    relatedIds: ['gg-band-assistant', 'private-session-mcp', 'agile-automation-skills', 'ai-sales-agent-arch'],
     capabilities: ['agent-orchestration']
   },
   {
@@ -1631,61 +1631,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     relatedIds: ['ai-sales-contest', 'prototype-lab-oss'],
     capabilities: ['prototype-code', 'voice-multimodal']
-  },
-  {
-    id: 'ai-growth-consulting',
-    name: '外部商业 AI 投放复盘与增长实践',
-    shortName: '商业 AI 投放复盘',
-    track: 'personal',
-    period: '2026-07 ~ 2026-12',
-    startYm: '2026-07',
-    endYm: '2026-12',
-    role: 'AI 增长顾问与复盘主导',
-    tagline:
-      '将业务数据归因与 AI 自动化分析带入外部商业实战，交付小红书聚光投放深度复盘与家装 AI 营收增长营模板。',
-    heroMetric: {
-      value: '6 图 / 7 表 / 9 笔记',
-      label: '小红书聚光全量复算诊断 + 标准化 AI 营收增长营方案',
-      source: '《帝京日语聚光投放深度复盘》及《宅一美装饰 AI 增长营方案》'
-    },
-    metrics: [
-      {
-        value: '6 图 + 7 明细表',
-        label: '《帝京日语小红书聚光投放深度复盘》全量数据复算产出',
-        source: '《帝京日语小红书聚光投放深度复盘与增长优化方案》',
-        note: '含 9 篇在投笔记逐篇诊断与可落地调优策略'
-      },
-      {
-        value: '跨行业复用',
-        label: '沉淀《宅一美装饰·AI 营收增长营》标准商业交付模板',
-        source: '《宅一美装饰·AI 营收增长营》交付方案'
-      }
-    ],
-    background: [
-      '把在教育电销和土巴兔家装积累的线索归因、私域承接与 AI 自动化分析方法论，跨出单一行业边界接受外部真实商业场景检验。'
-    ],
-    architecture: [
-      '结合 Orca 专职分析 Bot 与自动化复算脚本，对小红书聚光原始投放明细进行多口径核对、趋势归因可视化与逐篇笔记漏斗诊断；同时将家装线索获客→私域转化抽象为标准化 AI 营收增长营交付方案。'
-    ],
-    decisions: [
-      {
-        title: '拒绝只看平台表面报表，坚持底层明细全量复算 + 逐篇内容诊断',
-        context: '广告后台汇总数据常掩盖计划内各笔记的真实开口与私信成本分化。',
-        choice: '产出 7 张逐日/逐计划复算明细表、6 张趋势归因图表并逐篇诊断 9 篇在投笔记的钩子与承接问题。',
-        impact: '交付客户可直接照单执行的优化方案，并反向打磨出跨行业的 AI 商业增长方法论。'
-      }
-    ],
-    outcomes: [
-      '完整交付《帝京日语小红书聚光投放深度复盘与增长优化方案》（6 图 + 7 表 + 9 笔记诊断）。',
-      '沉淀《宅一美装饰·AI 营收增长营》标准商业交付模板，验证个人方法论的跨行业可迁移性。'
-    ],
-    tags: ['小红书聚光投放', '数据归因复算', 'AI 商业增长', '跨行业复用', '增长营模板'],
-    timeline: [
-      { date: '2026-07', event: '沉淀家装行业《宅一美装饰·AI 营收增长营》标准交付方案' },
-      { date: '2026-11', event: '交付《帝京日语小红书聚光投放深度复盘与增长优化方案》' }
-    ],
-    relatedIds: ['orca-bot-matrix', 'tubatu-scrm'],
-    capabilities: ['data-attribution']
   },
   {
     id: 'prototype-lab-oss',

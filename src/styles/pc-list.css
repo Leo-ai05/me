@@ -679,7 +679,7 @@
   text-underline-offset: 2px;
 }
 
-/* 04 全部 26 个项目分组池 */
+/* 04 全部 25 个项目分组池 */
 .pc-list .grp {
   grid-area: grp;
 }
@@ -1041,7 +1041,7 @@
   background: var(--paper);
 }
 
-/* 07 全量 26 份项目档案网格 */
+/* 07 全量 25 份项目档案网格 */
 .pc-list .archive .peek-hd {
   display: flex;
   align-items: baseline;

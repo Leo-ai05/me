@@ -260,7 +260,7 @@ function getBucketProjects(bucket: MonthParallelBucket) {
         </div>
       </section>
 
-      <!-- 04 全部 26 个项目分组池 -->
+      <!-- 04 全部 25 个项目分组池 -->
       <section class="pn grp" aria-labelledby="pc-grp-h">
         <div class="hd">
           <span class="no">04</span>
@@ -438,11 +438,11 @@ function getBucketProjects(bucket: MonthParallelBucket) {
       </section>
     </main>
 
-    <!-- 07 全量 26 份项目档案卡片网格 -->
+    <!-- 07 全量 25 份项目档案卡片网格 -->
     <section class="archive" aria-labelledby="pc-arch-h">
       <div class="peek-hd">
         <span class="no">07</span>
-        <h2 id="pc-arch-h">全量 26 份项目档案</h2>
+        <h2 id="pc-arch-h">全量 25 份项目档案</h2>
         <p>按 4 大赛道完整呈现，上方任意入口与下方卡片均打开同一份详实档案。</p>
       </div>
 
@@ -482,7 +482,7 @@ function getBucketProjects(bucket: MonthParallelBucket) {
 
     <footer class="foot">
       <span>{{ PROFILE.name }} · {{ PROFILE.workEmail }} · github.com/{{ PROFILE.handle }}</span>
-      <span>全部 26 个真实项目均标注数据口径与出处，零虚构数据</span>
+      <span>全部 25 个真实项目均标注数据口径与出处，零虚构数据</span>
       <button type="button" @click="store.setPcView('resume')">打开可打印 A4 简历 →</button>
     </footer>
   </div>

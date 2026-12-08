@@ -21,7 +21,7 @@ export const PROFILE: ProfileInfo = {
     '我是朱胜武，目前在洋葱学园（光合新知）武汉电销技术产品组担任高级 AI 产品经理，也在 AI 外呼等关键项目里担任 3 人 FT 小组组长与迭代 Scrum Master。',
     '这 3 年多，我把精力集中在两件事上：一是深入电销、伴学、客服、私域与心理健康一线，用 AI 重构业务承接模型——让暑促伴学用 22 人接住去年 35 人的服务盘子，让 3 人 FT 小组 13 个工作日打通 7 套系统完成 AI 外呼全量上线，让智能客服独立接待率从 65% 提至 88% 并实现 514 万+ 引流创收。',
     '二是把 AI 用在产品经理自己的交付链路上：沉淀团队首个 PRD 标准化 Skill 三件套、推动《SDD-产品交付产物标准》落地、让 AI 读取真实 GitLab Vue 源码产出高保真交互原型，半年交付 81 份 PRD、62 个原型、58 个需求包，推动团队 SDD 渗透率从 2%–3% 提升至 58%。',
-    '这一页收集了我 2021 年以来（重点聚焦近 4 年）的 26 个真实项目档案。所有量化数字均源自述职报告、半年总结、FT 结项评审、BI 周报与申报材料，并逐项标注口径与来源，POC 测算与已实现结果严格区分。'
+    '这一页收集了我 2021 年以来（重点聚焦近 4 年）的 25 个真实项目档案。所有量化数字均源自述职报告、半年总结、FT 结项评审、BI 周报与申报材料，并逐项标注口径与来源，POC 测算与已实现结果严格区分。'
   ],
   topKpis: [
     {
@@ -139,8 +139,8 @@ export const PROFILE: ProfileInfo = {
     },
     {
       projectId: 'orca-bot-matrix',
-      name: 'Orca 个人 5-Bot 多智能体协作矩阵',
-      status: '大内总管 / GG Band / 唐飞虎 / 财神爷 / 吴亦凡日常运行',
+      name: 'Orca 个人多智能体协作矩阵',
+      status: '大内总管 / GG Band / 唐飞虎 / 张小龙日常产研协作运行',
       since: '2026-10 起',
       track: 'personal'
     }
@@ -196,16 +196,16 @@ export const PROFILE: ProfileInfo = {
       step: '06',
       period: '2026-11',
       title: 'Multi-Agent 自主协同',
-      summary: '推进下一代有记忆、自主唤醒的 AI 销售员架构，并在个人工作流落地 Orca 5-Bot 与只读 MCP。',
+      summary: '推进下一代有记忆、自主唤醒的 AI 销售员架构，并在个人工作流落地 Orca 多智能体矩阵与只读 MCP。',
       projectIds: ['ai-sales-agent-arch', 'orca-bot-matrix', 'gg-band-assistant', 'private-session-mcp'],
-      milestone: '业务 Agent 架构定型 + 个人 5-Bot 每日协同运行'
+      milestone: '业务 Agent 架构定型 + 个人多智能体矩阵每日协同运行'
     }
   ],
   ticker: [
     { date: '2026-12', text: 'AI 外呼 3 人 FT 结项：13 工作日打通 7 系统，接通率 50.15% / 加微率翻倍', projectId: 'ai-outbound-ft' },
     { date: '2026-11', text: '公司 AI 作品三连发申报：全域企微底座 / 情境话术引擎 / 学情海报自动化', projectId: 'wecom-ai-base' },
     { date: '2026-11', text: 'GG Band 个人飞书四路查证智能答疑网关上线日常运行', projectId: 'gg-band-assistant' },
-    { date: '2026-10', text: 'Orca 5-Bot 多智能体个人协作矩阵搭建并接入飞书常驻桥接', projectId: 'orca-bot-matrix' },
+    { date: '2026-10', text: 'Orca 个人多智能体协作矩阵搭建并接入飞书常驻桥接', projectId: 'orca-bot-matrix' },
     { date: '2026-09', text: '下一代 AI 销售员架构定型 + 私域会话只读 MCP 5 工具落地排障', projectId: 'ai-sales-agent-arch' },
     { date: '2026-08', text: '伴学 AI 暑促战绩：22 人接住去年 35 人盘子（-37%），回复提速 8 倍', projectId: 'banxue-ai-bot' },
     { date: '2026-07', text: 'PRD 标准化 Skill 沉淀为团队《SDD-产品交付产物标准》，渗透率跃升至 58%', projectId: 'prd-sdd-skill' },

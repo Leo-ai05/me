@@ -337,7 +337,7 @@ onMounted(() => {
       <!-- 底部赛道快捷定位聚焦条 -->
       <div class="m-map-tracks" aria-label="快速聚焦赛道">
         <button type="button" :class="{ on: focusedTrack === null }" @click="fitAll">
-          全景 26 项
+          全景 25 项
         </button>
         <button
           v-for="t in TRACKS"

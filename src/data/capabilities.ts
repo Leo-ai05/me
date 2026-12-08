@@ -30,8 +30,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     otherIds: [
       'ai-study-poster',
       'ai-sales-qa-coach',
-      'tubatu-scrm',
-      'ai-growth-consulting'
+      'tubatu-scrm'
     ]
   },
   {
