@@ -1,0 +1,216 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #eef1f4;
+  color: #0f1720;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.pf-root {
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  color: var(--ink, #0f1720);
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+:where(.pf-root) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.pf-root) :where(ul, ol) {
+  list-style: none;
+}
+
+:where(.pf-root) :where(a) {
+  color: inherit;
+}
+
+:where(.pf-root) :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pf-root :focus-visible {
+  outline: 2px solid var(--accent, #2b59c3);
+  outline-offset: 2px;
+}
+
+/* 通用三态视图切换器 */
+.pf-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  flex: none;
+}
+
+.pf-switch button {
+  flex: 1;
+  min-width: 48px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--mute);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+}
+
+.pf-switch button:hover {
+  color: var(--ink);
+}
+
+.pf-switch button:active {
+  transform: translateY(1px);
+}
+
+.pf-switch button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* 全局 Toast */
+.pf-toast {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: 76px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #11161e;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.22s, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pf-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 共用动画 */
+@keyframes pf-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  80%,
+  100% {
+    transform: scale(1.68);
+    opacity: 0;
+  }
+}
+
+@keyframes pf-breathe {
+  0% {
+    box-shadow: 0 0 0 0 rgba(18, 161, 80, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(18, 161, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(18, 161, 80, 0);
+  }
+}
+
+@keyframes pf-lamp {
+  50% {
+    box-shadow: 0 0 0 5px rgba(18, 161, 80, 0.2);
+  }
+}
+
+@keyframes pf-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pf-sdd-lit {
+  0%,
+  15% {
+    fill: var(--t-methodology);
+  }
+  16.7%,
+  100% {
+    fill: #ffffff;
+  }
+}
+
+@keyframes pf-sdd-lit-text {
+  0%,
+  15% {
+    fill: #ffffff;
+  }
+  16.7%,
+  100% {
+    fill: #0f1720;
+  }
+}
+
+@keyframes pf-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 移动端触发打印时临时挂载的 A4 简历打印容器 */
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    display: block !important;
+  }
+}

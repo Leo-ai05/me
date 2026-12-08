@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="朱胜武插画头像">
+  <defs>
+    <clipPath id="av-circle">
+      <circle cx="80" cy="80" r="80"/>
+    </clipPath>
+    <linearGradient id="av-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17212d"/>
+      <stop offset="100%" stop-color="#0f1720"/>
+    </linearGradient>
+    <linearGradient id="av-shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24354a"/>
+      <stop offset="100%" stop-color="#172333"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#av-circle)">
+    <!-- 背景与工程网格点阵 -->
+    <rect width="160" height="160" fill="url(#av-bg)"/>
+    <g fill="#47586d" opacity="0.35">
+      <circle cx="24" cy="28" r="1.4"/><circle cx="44" cy="28" r="1.4"/><circle cx="116" cy="28" r="1.4"/><circle cx="136" cy="28" r="1.4"/>
+      <circle cx="24" cy="48" r="1.4"/><circle cx="136" cy="48" r="1.4"/>
+      <circle cx="24" cy="68" r="1.4"/><circle cx="136" cy="68" r="1.4"/>
+    </g>
+    <!-- 轨道几何微装饰（呼应四赛道） -->
+    <circle cx="80" cy="80" r="64" fill="none" stroke="#2c3e52" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="132" cy="44" r="4" fill="#e4572e"/>
+    <circle cx="28" cy="108" r="3.2" fill="#0b7a75"/>
+    <circle cx="136" cy="102" r="2.6" fill="#b98700"/>
+
+    <!-- 肩颈与简约立领衬衫 -->
+    <path d="M26 164 C28 128 50 116 80 116 C110 116 132 128 134 164 Z" fill="url(#av-shirt)"/>
+    <path d="M62 117 L80 134 L98 117" fill="none" stroke="#3c536d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M72 117 L80 129 L88 117 Z" fill="#f3f5f8" opacity="0.92"/>
+    <rect x="70" y="98" width="20" height="22" rx="9" fill="#e7bc9b"/>
+    <path d="M70 106 Q80 113 90 106 L90 100 L70 100 Z" fill="#d3a17e" opacity="0.6"/>
+
+    <!-- 双耳 -->
+    <ellipse cx="47" cy="76" rx="5.5" ry="9" fill="#dfb08d"/>
+    <ellipse cx="113" cy="76" rx="5.5" ry="9" fill="#dfb08d"/>
+
+    <!-- 脸部轮廓 -->
+    <path d="M49 62 C49 41 62 32 80 32 C98 32 111 41 111 62 L111 76 C111 96 97 109 80 109 C63 109 49 96 49 76 Z" fill="#f0c7a8"/>
+
+    <!-- 利落短发 -->
+    <path d="M47 68 C45 45 55 27 80 26 C104 25 116 42 113 68 C111 56 105 49 97 46 C86 43 72 44 61 48 C54 51 50 58 47 68 Z" fill="#18222f"/>
+    <path d="M56 36 C68 27 92 27 104 37 C94 34 73 34 56 36 Z" fill="#263649" opacity="0.85"/>
+    <path d="M47 62 L51 62 L51 72 L48 70 Z" fill="#18222f"/>
+    <path d="M113 62 L109 62 L109 72 L112 70 Z" fill="#18222f"/>
+
+    <!-- 眉毛 -->
+    <path d="M58 63 Q66 60 73 62.5" fill="none" stroke="#1d2734" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M87 62.5 Q94 60 102 63" fill="none" stroke="#1d2734" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- 细框眼镜 + 眼睛 -->
+    <g stroke="#18222f" stroke-width="2" fill="rgba(255,255,255,0.16)">
+      <rect x="55" y="67" width="21" height="14" rx="5"/>
+      <rect x="84" y="67" width="21" height="14" rx="5"/>
+      <line x1="76" y1="73" x2="84" y2="73"/>
+      <line x1="50" y1="72" x2="55" y2="72"/>
+      <line x1="105" y1="72" x2="110" y2="72"/>
+    </g>
+    <circle cx="66" cy="74" r="2.5" fill="#161f2b"/>
+    <circle cx="94" cy="74" r="2.5" fill="#161f2b"/>
+    <circle cx="67" cy="73" r="0.8" fill="#ffffff"/>
+    <circle cx="95" cy="73" r="0.8" fill="#ffffff"/>
+
+    <!-- 鼻梁与沉稳微笑 -->
+    <path d="M80 76 L78.5 85 L82 86" fill="none" stroke="#c99573" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M71 93 Q80 98.5 89 93" fill="none" stroke="#9e6249" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 胸前徽章点缀 -->
+    <rect x="96" y="134" width="14" height="4" rx="2" fill="#e4572e" opacity="0.9"/>
+  </g>
+</svg>

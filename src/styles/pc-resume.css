@@ -1,0 +1,511 @@
+/* ==========================================================================
+   PC 视图 3：可打印 A4 白纸简历页（含完整 @media print）
+   ========================================================================== */
+.pc-resume {
+  min-height: 100vh;
+  padding: 0 18px 56px;
+  background: #eceae4;
+  color: #16181d;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.pc-resume a {
+  color: inherit;
+  text-decoration-color: #c9cdd4;
+  text-underline-offset: 3px;
+}
+
+.pc-resume a:hover {
+  text-decoration-color: #16181d;
+}
+
+.pc-resume__bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 0;
+  background: #eceae4;
+}
+
+.pc-resume__bar .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc-resume__bar .back-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbc8be;
+  background: #fbfaf6;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pc-resume__bar .back-btn:hover {
+  border-color: #16181d;
+  background: #ffffff;
+}
+
+.pc-resume__bar .right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-resume__bar .sec-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid #cbc8be;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pc-resume__bar .sec-btn:hover {
+  border-color: #16181d;
+}
+
+.pc-resume__bar .print-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #16181d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.pc-resume__bar .print-btn:hover {
+  background: #000000;
+  transform: translateY(-1px);
+}
+
+.pc-resume .sheet {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 46px 54px 40px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 22px 50px -30px rgba(0, 0, 0, 0.35);
+}
+
+.pc-resume .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #16181d;
+}
+
+.pc-resume .head-id {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pc-resume .head-av {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid #16181d;
+  overflow: hidden;
+  background: #0f1720;
+}
+
+.pc-resume .head-av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pc-resume .head h1 {
+  font-size: 32px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.pc-resume .head .role {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: #555c68;
+  font-weight: 500;
+}
+
+.pc-resume .contact {
+  text-align: right;
+  font-size: 12.5px;
+  color: #555c68;
+}
+
+.pc-resume .contact li {
+  line-height: 1.7;
+}
+
+.pc-resume section {
+  margin-top: 22px;
+}
+
+.pc-resume h2 {
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d9dce1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #2b59c3;
+}
+
+.pc-resume h3 {
+  font-size: 14.5px;
+  font-weight: 750;
+}
+
+.pc-resume .manifesto {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-left: 3px solid #2b59c3;
+  background: #f4f7fc;
+  font-weight: 650;
+  color: #16181d;
+}
+
+.pc-resume .intro {
+  color: #464d59;
+}
+
+.pc-resume .facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pc-resume .facts div {
+  padding: 9px 11px;
+  border-left: 3px solid #16181d;
+  background: #f6f7f9;
+}
+
+.pc-resume .facts dt {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.pc-resume .facts dt small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2b59c3;
+  margin-top: 2px;
+}
+
+.pc-resume .facts dd {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #555c68;
+  line-height: 1.4;
+}
+
+.pc-resume .ethos .pri {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 18px;
+}
+
+.pc-resume .ethos .pri li {
+  break-inside: avoid;
+}
+
+.pc-resume .ethos .pri b {
+  display: block;
+  font-size: 13px;
+}
+
+.pc-resume .ethos .pri b small {
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #eef2fc;
+  color: #2b59c3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pc-resume .ethos .pri span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #555c68;
+  line-height: 1.5;
+}
+
+.pc-resume .ethos .hon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #d9dce1;
+  font-size: 12px;
+}
+
+.pc-resume .ethos .hon li b {
+  margin-right: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #2b59c3;
+}
+
+.pc-resume .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.pc-resume .when {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #555c68;
+}
+
+.pc-resume .sub {
+  font-size: 12.5px;
+  color: #555c68;
+  margin-top: 2px;
+}
+
+.pc-resume .job,
+.pc-resume .proj {
+  break-inside: avoid;
+}
+
+.pc-resume .job + .job {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #e1e4e8;
+}
+
+.pc-resume .job ul,
+.pc-resume .proj ul {
+  margin-top: 5px;
+}
+
+.pc-resume .job li,
+.pc-resume .proj li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 3px;
+}
+
+.pc-resume .job li::before,
+.pc-resume .proj li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #16181d;
+}
+
+.pc-resume .proj {
+  padding: 10px 0;
+  border-bottom: 1px dashed #d9dce1;
+}
+
+.pc-resume .proj:last-child {
+  border-bottom: 0;
+}
+
+.pc-resume .proj .proj-link {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: #d0d5dd;
+  text-underline-offset: 3px;
+}
+
+.pc-resume .proj .proj-link:hover {
+  color: #2b59c3;
+  text-decoration-color: #2b59c3;
+}
+
+.pc-resume .proj .mets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.pc-resume .proj .mets b {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.pc-resume .proj .stack {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #5d636e;
+}
+
+.pc-resume .others {
+  break-inside: avoid;
+}
+
+.pc-resume .others + .others {
+  margin-top: 10px;
+}
+
+.pc-resume .others h3 {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.pc-resume .others li {
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.pc-resume .others li button {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: #d5d8de;
+  text-underline-offset: 2px;
+}
+
+.pc-resume .others li button:hover {
+  color: #2b59c3;
+}
+
+.pc-resume .others li span {
+  color: #555c68;
+}
+
+.pc-resume .skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 22px;
+}
+
+.pc-resume .skills > div {
+  break-inside: avoid;
+}
+
+.pc-resume .skills dt {
+  font-weight: 750;
+  font-size: 13px;
+}
+
+.pc-resume .skills dt small {
+  font-weight: 500;
+  color: #2b59c3;
+  margin-left: 4px;
+}
+
+.pc-resume .skills dd {
+  font-size: 12px;
+  color: #555c68;
+  margin-top: 2px;
+}
+
+.pc-resume .foot {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid #d9dce1;
+  font-size: 11.5px;
+  color: #555c68;
+  text-align: center;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 13mm 15mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .pc-resume {
+    min-height: 0;
+    padding: 0;
+    background: #ffffff;
+    font-size: 9.2pt;
+    line-height: 1.45;
+  }
+  .pc-resume__bar {
+    display: none !important;
+  }
+  .pc-resume .sheet {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+  .pc-resume .head {
+    padding-bottom: 8pt;
+  }
+  .pc-resume .head h1 {
+    font-size: 20pt;
+  }
+  .pc-resume .head .role {
+    font-size: 10.5pt;
+  }
+  .pc-resume .head-av {
+    width: 44pt;
+    height: 44pt;
+  }
+  .pc-resume section {
+    margin-top: 10pt;
+  }
+  .pc-resume h2 {
+    margin-bottom: 5pt;
+    break-after: avoid;
+  }
+  .pc-resume .facts {
+    gap: 6pt;
+    margin-top: 6pt;
+  }
+  .pc-resume .facts div {
+    background: #f8f9fa;
+    padding: 4pt 7pt;
+  }
+  .pc-resume .facts dt {
+    font-size: 11.5pt;
+  }
+  .pc-resume .facts dd {
+    font-size: 7.8pt;
+  }
+  .pc-resume .proj .proj-link,
+  .pc-resume .others li button {
+    text-decoration: none;
+  }
+  .pc-resume .job,
+  .pc-resume .proj,
+  .pc-resume .others,
+  .pc-resume .skills > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pc-resume .foot {
+    margin-top: 10pt;
+    font-size: 8pt;
+  }
+}

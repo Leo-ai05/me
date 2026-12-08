@@ -1,0 +1,66 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* 4 大赛道标准色 */
+  --c-ai-biz: #e4572e;
+  --c-platform: #0b7a75;
+  --c-methodology: #b98700;
+  --c-personal: #2b59c3;
+
+  --live: #12a150;
+}
+
+/* PC 图谱冷灰工程图纸主题 */
+.theme-graph {
+  --paper: #eef1f4;
+  --ink: #0f1720;
+  --mute: #5b6675;
+  --line: #c6ced8;
+  --line2: #aeb9c6;
+  --card: #ffffff;
+  --soft: #f5f7fa;
+  --accent: #2b59c3;
+  --t-ai-biz: #e4572e;
+  --t-platform: #0b7a75;
+  --t-methodology: #b98700;
+  --t-personal: #2b59c3;
+}
+
+/* PC 编辑部暖纸主题 */
+.theme-list {
+  --paper: #ecebe4;
+  --ink: #111111;
+  --mute: #6b6a63;
+  --line: #d6d4cb;
+  --line2: #c4c1b6;
+  --card: #fbfaf6;
+  --soft: #f1efe7;
+  --accent: #2b59c3;
+  --t-ai-biz: #d8452b;
+  --t-platform: #0b7a75;
+  --t-methodology: #b98700;
+  --t-personal: #2b59c3;
+}
+
+/* 移动端 App 主题（纸墨克制 + 高可读性） */
+.theme-mobile {
+  --paper: #f2f1ec;
+  --ink: #12151a;
+  --mute: #64686f;
+  --line: #dddcd3;
+  --line2: #c9c7bc;
+  --card: #ffffff;
+  --soft: #f6f5f0;
+  --accent: #2b59c3;
+  --t-ai-biz: #e4572e;
+  --t-platform: #0b7a75;
+  --t-methodology: #b98700;
+  --t-personal: #2b59c3;
+}
+
+.t-ai-biz { --c: var(--t-ai-biz, var(--c-ai-biz)); }
+.t-platform { --c: var(--t-platform, var(--c-platform)); }
+.t-methodology { --c: var(--t-methodology, var(--c-methodology)); }
+.t-personal { --c: var(--t-personal, var(--c-personal)); }

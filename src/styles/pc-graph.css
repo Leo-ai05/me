@@ -1,0 +1,899 @@
+/* ==========================================================================
+   PC 视图 1：冷灰工程图纸交互架构图谱
+   ========================================================================== */
+.pc-graph {
+  --sh: 0 1px 2px rgba(15, 23, 32, 0.06), 0 8px 24px -10px rgba(15, 23, 32, 0.16);
+  --me-w: 382px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1580px) {
+  .pc-graph {
+    --me-w: 416px;
+  }
+}
+
+.pc-graph .cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, #bcc6d1 1.15px, transparent 1.35px);
+  background-size: 24px 24px;
+}
+
+.pc-graph .cv.drag {
+  cursor: grabbing;
+}
+
+/* 边与光点 */
+.pc-graph .edge {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.65;
+  transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s;
+}
+
+.pc-graph .edge.trunk {
+  stroke-width: 3.4;
+  stroke: color-mix(in srgb, var(--c) 54%, #ffffff);
+}
+
+.pc-graph .edge.leaf {
+  stroke: color-mix(in srgb, var(--c) 34%, #d3dbe4);
+}
+
+.pc-graph .edge.rel {
+  stroke: color-mix(in srgb, var(--c) 50%, #9aa8b8);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.6;
+  opacity: 0;
+}
+
+.pc-graph .edge.rel.hl {
+  opacity: 0.9;
+  stroke: var(--c);
+  stroke-width: 2.2;
+}
+
+.pc-graph .edge.hl {
+  stroke: var(--c);
+  stroke-width: 3.2;
+}
+
+.pc-graph .pulse {
+  fill: var(--c);
+  pointer-events: none;
+}
+
+/* 节点 */
+.pc-graph .node {
+  cursor: pointer;
+  outline: none;
+}
+
+.pc-graph .node .b {
+  fill: #ffffff;
+  stroke: var(--c);
+  stroke-width: 2.2;
+  transition: stroke-width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), fill 0.18s;
+}
+
+.pc-graph .node .ring {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 4;
+  opacity: 0.72;
+}
+
+.pc-graph .node.seen .ring {
+  display: none;
+}
+
+.pc-graph .node text {
+  font-size: calc(var(--lf, 14.5) * 1px);
+  font-weight: 500;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pc-graph .node .rk {
+  font-family: var(--font-display);
+  font-weight: 700;
+  fill: #ffffff;
+  stroke: none;
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.pc-graph .node:hover .b,
+.pc-graph .node:focus-visible .b,
+.pc-graph .node.on .b {
+  stroke-width: 4.5;
+}
+
+.pc-graph .node:focus-visible .b {
+  stroke: var(--ink);
+}
+
+/* 旗舰节点 */
+.pc-graph .node.fl .b {
+  fill: var(--c);
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.pc-graph .node.fl text {
+  font-weight: 700;
+  font-size: calc(var(--lf, 14.5) * 1.16px);
+}
+
+.pc-graph .node.fl .rk {
+  font-size: 14.5px;
+}
+
+.pc-graph .node.fl.fresh .ring {
+  stroke-dasharray: none;
+  stroke-width: 2.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pf-ping 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* 赛道 Hub 节点 */
+.pc-graph .node.hub .b {
+  fill: var(--soft);
+  stroke-width: 2.8;
+}
+
+.pc-graph .node.hub text {
+  font-weight: 700;
+  fill: var(--c);
+  font-size: calc(var(--lf, 14.5) * 1.08px);
+}
+
+/* 中心人物节点 */
+.pc-graph .node.me .b {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.pc-graph .node.me .ring {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+  stroke-width: 1.8;
+  opacity: 0.35;
+}
+
+.pc-graph .node.me .me-glow {
+  fill: rgba(43, 89, 195, 0.08);
+  pointer-events: none;
+}
+
+.pc-graph .node.me .avi {
+  pointer-events: none;
+}
+
+.pc-graph .node.me text {
+  font-weight: 800;
+  font-size: calc(var(--lf, 14.5) * 1.15px);
+}
+
+/* 聚焦弱化与赛道过滤 */
+.pc-graph .world.focus .node:not(.hl),
+.pc-graph .world.focus .edge:not(.hl) {
+  opacity: 0.16;
+}
+
+.pc-graph .world.focus .pulse:not(.hl) {
+  opacity: 0.12;
+}
+
+.pc-graph .world.filter .node.off,
+.pc-graph .world.filter .edge.off,
+.pc-graph .world.filter .pulse.off {
+  opacity: 0.11;
+}
+
+.pc-graph .lod-far .node:not(.fl):not(.hub):not(.me) text:not(.rk) {
+  display: none;
+}
+
+/* 顶部 SDD 6 阶段微缩流水线 */
+.pc-graph .pipe {
+  cursor: pointer;
+  outline: none;
+}
+
+.pc-graph .pipe:hover .pipe-box {
+  stroke: var(--t-methodology);
+  stroke-width: 2;
+}
+
+.pc-graph .pipe .pipe-box {
+  fill: rgba(255, 255, 255, 0.78);
+  stroke: color-mix(in srgb, var(--t-methodology) 40%, #c6ced8);
+  stroke-width: 1.3;
+  transition: stroke 0.15s, stroke-width 0.15s;
+}
+
+.pc-graph .pipe .st {
+  fill: #ffffff;
+  stroke: var(--t-methodology);
+  stroke-width: 1.5;
+  animation: pf-sdd-lit 6s steps(1) infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+
+.pc-graph .pipe .st-lbl {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  animation: pf-sdd-lit-text 6s steps(1) infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+
+.pc-graph .pipe .st-no {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--mute);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.pc-graph .pipe .cap {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: start;
+  fill: var(--t-methodology);
+}
+
+.pc-graph .pipe .cap-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-anchor: end;
+  fill: var(--mute);
+}
+
+.pc-graph.paused * {
+  animation-play-state: paused !important;
+}
+
+/* 四角悬浮控制层 */
+.pc-graph .ov {
+  position: absolute;
+  z-index: 5;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--sh);
+}
+
+.pc-graph .lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* 左上 MeCard */
+.pc-graph .me-card {
+  top: 16px;
+  left: 16px;
+  width: var(--me-w);
+  padding: 13px 15px;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 3px 13px;
+  align-items: center;
+}
+
+.pc-graph .me-card h1 {
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.pc-graph .me-card h1 small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+.pc-graph .me-card .org {
+  font-size: 12px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-graph .av {
+  width: 50px;
+  height: 50px;
+  grid-row: span 2;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0f1720;
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 2.5px var(--line);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+}
+
+.pc-graph .av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pc-graph .av:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px var(--accent);
+}
+
+.pc-graph .acts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pc-graph .acts button {
+  height: 30px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.pc-graph .acts button:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.pc-graph .acts button:active {
+  transform: translateY(1px);
+}
+
+.pc-graph .acts kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+}
+
+.pc-graph .live {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.pc-graph .live > span {
+  white-space: nowrap;
+  color: var(--mute);
+  font-size: 11.5px;
+}
+
+.pc-graph .live .now {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.pc-graph .live .now:hover {
+  text-decoration-color: var(--ink);
+}
+
+.pc-graph .dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  flex: none;
+  animation: pf-breathe 2s infinite;
+}
+
+/* 顶部横向滚动 Ticker */
+.pc-graph .tick {
+  top: 16px;
+  left: calc(var(--me-w) + 28px);
+  right: 264px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-left: 12px;
+}
+
+.pc-graph .tick .lbl {
+  flex: none;
+  padding-right: 11px;
+  border-right: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pc-graph .tick:hover .tick__row {
+  animation-play-state: paused;
+}
+
+.pc-graph .tick__vp {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+}
+
+.pc-graph .tick__row {
+  display: flex;
+  width: max-content;
+  animation: pf-marquee 88s linear infinite;
+}
+
+.pc-graph .tick__row button {
+  padding: 0 16px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  border-right: 1px solid var(--line);
+  transition: color 0.15s;
+}
+
+.pc-graph .tick__row button:hover {
+  color: var(--accent);
+}
+
+.pc-graph .tick__row b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin-right: 7px;
+  color: var(--mute);
+}
+
+@media (max-width: 1180px) {
+  .pc-graph .tick {
+    display: none;
+  }
+}
+
+/* 右上 NavPanel */
+.pc-graph .nav {
+  top: 16px;
+  right: 16px;
+  width: 236px;
+  padding: 10px;
+}
+
+.pc-graph .nav__switch {
+  width: 100%;
+  margin-bottom: 9px;
+}
+
+.pc-graph .mini {
+  display: block;
+  width: 100%;
+  height: 126px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pc-graph .mini circle {
+  fill: var(--c, var(--ink));
+}
+
+.pc-graph .mini .vw {
+  fill: rgba(43, 89, 195, 0.09);
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.pc-graph .prog {
+  margin-top: 9px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pc-graph .prog > span:first-child {
+  color: var(--mute);
+}
+
+.pc-graph .prog b {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-graph .bar {
+  flex: 1;
+  min-width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pc-graph .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--t-platform), var(--accent));
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pc-graph .tools {
+  display: grid;
+  grid-template-columns: 32px 32px 1fr 1fr;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.pc-graph .tools button {
+  height: 32px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 5px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.12s, background 0.15s, color 0.15s;
+}
+
+.pc-graph .tools button:hover {
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+
+.pc-graph .tools button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* 底部 FlagshipDock */
+.pc-graph .dock {
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 11px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 308px;
+  gap: 12px;
+}
+
+@media (max-width: 1180px) {
+  .pc-graph .dock {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pc-graph .fl-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 2px 7px;
+}
+
+.pc-graph .fl-h p {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.pc-graph .fls {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pc-graph .fc {
+  position: relative;
+  text-align: left;
+  padding: 9px 10px 9px 13px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s, border-color 0.18s;
+  min-width: 0;
+}
+
+.pc-graph .fc::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
+}
+
+.pc-graph .fc:hover,
+.pc-graph .fc:focus-visible,
+.pc-graph .fc.on {
+  transform: translateY(-2px);
+  border-color: var(--c);
+  box-shadow: 0 10px 24px -14px var(--c);
+}
+
+.pc-graph .fc .rk {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--c);
+}
+
+.pc-graph .fc .nm {
+  display: block;
+  font-weight: 750;
+  font-size: 13.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.pc-graph .fc .mt {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.pc-graph .fc .mt b {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.pc-graph .fc .mt span {
+  font-size: 11px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-graph .fc .sn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  animation: pf-breathe 2s infinite;
+}
+
+.pc-graph .fc.seen .sn {
+  background: var(--line);
+  animation: none;
+}
+
+/* 右侧四赛道过滤芯片 */
+.pc-graph .gps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-content: start;
+}
+
+.pc-graph .gps .fl-h {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1180px) {
+  .pc-graph .gps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pc-graph .gps .fl-h {
+    display: none;
+  }
+}
+
+.pc-graph .gp {
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  min-width: 0;
+}
+
+.pc-graph .gp:hover {
+  border-color: var(--c);
+  transform: translateY(-1px);
+}
+
+.pc-graph .gp[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--c) 12%, #ffffff);
+  border-color: var(--c);
+}
+
+.pc-graph .gp .t {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pc-graph .gp .t em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c);
+}
+
+.pc-graph .gp .ds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.pc-graph .gp .ds i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1.4px solid var(--c);
+}
+
+.pc-graph .gp .ds i.v {
+  background: var(--c);
+}
+
+/* Hover 预览浮窗 */
+.pc-graph .peek {
+  position: absolute;
+  z-index: 12;
+  width: 316px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #e9eef3;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.14s, transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+}
+
+.pc-graph .peek.show {
+  opacity: 1;
+  transform: none;
+}
+
+.pc-graph .peek .k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #93a1b0;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.pc-graph .peek .k i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, #ffffff);
+}
+
+.pc-graph .peek h3 {
+  font-size: 15.5px;
+  font-weight: 750;
+  margin: 4px 0 3px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.pc-graph .peek p {
+  font-size: 12.5px;
+  color: #c7d0da;
+  line-height: 1.5;
+}
+
+.pc-graph .peek .m {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.pc-graph .peek .m b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.pc-graph .peek .m span {
+  font-size: 11.5px;
+  color: #9fb0c2;
+  line-height: 1.35;
+}
+
+.pc-graph .peek .h {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #8c9bae;
+}
